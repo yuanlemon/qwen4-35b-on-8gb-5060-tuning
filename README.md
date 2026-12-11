@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B on RTX 5060 8GB — 调优记录（83 tok/s）
+# Qwen4-35B-A3B UD-IQ4_XS on RTX 5060 8GB — 调优记录（83 tok/s）
 
 > 一台 **RTX 5060 8GB / 32GB DDR4** 跑 `Qwen4-35B-A3B`（MoE，35B 总参 / 3B 激活，**UD-IQ4_XS**）。
 > 从 20 tok/s 调到 **稳定 83 tok/s（峰值 101）**，128K 上下文可用。
