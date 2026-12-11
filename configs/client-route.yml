@@ -1,0 +1,46 @@
+# 客户端路由片段
+
+> 以 OpenAI 兼容接口接入。`api_key` 引擎不校验，随便填。
+
+```yaml
+# 示例：某 Harness 的 profile patch
+local-llm:
+  baseURL: http://127.0.0.1:8080/v1
+  apiKeyEnv: LOCAL_LLM_API_KEY   # 引擎不校验，设成任意值
+  defaultContextWindow: 131072    # 日常 128K
+  defaultMaxTokens: 32768
+  models:
+    - id: qwen4-35b-a3b-ud-iq4-xs
+      contextWindow: 131072
+      maxTokens: 32768
+```
+
+## 两个必调的项
+
+### 1. 上下文窗口跟引擎对齐
+
+引擎开的是 `--max-context 262144`（256K），但**客户端要用 128K**：
+
+| 窗口 | 13 万内 | 13–18 万 | 用途 |
+|---|---|---|---|
+| 128K | 70–100 tok/s | — | **日常** |
+| 256K | 70–100 tok/s | 腰斩到 42 | 长文档通读应急 |
+
+### 2. 自动压缩的 headroom
+
+如果客户端带自动压缩（compaction），**给本地路由单独设小 headroom**：
+
+```yaml
+compaction:
+  headroomTokens: 512      # 默认 65536 在 128K 窗口会算出负数预算
+  summaryMaxTokens: 8192
+```
+
+> 默认 65536 在 128K 窗口下的计算：`131072 - 65536 - 其他开销` 可能为负 → **自动压缩永久失效，且静默不报错**。这是最隐蔽的坑。
+
+## 回复被截断怎么办
+
+客户端 `maxTokens` 要和引擎的 `answer_room` 匹配。引擎侧会再切一次 `min(max(512, n/4), n/2)`。
+
+- 客户端设 32768，引擎切到约 8192 → 长回答会分段
+- 遇到截断先看两边是否一致，不要盲目调大
