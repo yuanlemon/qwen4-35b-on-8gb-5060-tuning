@@ -1,0 +1,6 @@
+*.gguf
+*.bin
+*.log
+.python-version
+__pycache__/
+PUBLISH.md
