@@ -1,0 +1,46 @@
+{
+  "_comment": "所有本地路径已替换为占位符。照抄时把 <PACKS> / <MODELS> / <ENGINE> 换成你自己的目录。",
+  "id": "qwen4-35b-a3b-ud-iq4-xs",
+  "name": "Qwen4-35B-A3B UD-IQ4_XS",
+  "quant": "UD-IQ4_XS",
+  "note": "RTX 5060 8GB / 32GB RAM 实测 83 tok/s 的定稿配置。engine 0.1.77。",
+  "gpu": 0,
+  "port": 8080,
+  "model_name": "qwen4-35b-a3b-ud-iq4-xs",
+  "arch": "qwen4exp_q4_lite",
+  "cwd": "<ENGINE_HOST>",
+  "exe": "<ENGINE>\\shapes\\q4_lite\\engine\\0.1.77-windows-x86_64-cuda-cuda13\\strata.exe",
+  "tokenizer": "<PACKS>\\qwen4-35b-a3b-ud-iq4-xs\\tokenizer",
+  "vision": {
+    "exe": "<ENGINE>\\shapes\\q4_lite\\engine\\0.1.77-windows-x86_64-cuda-cuda13\\strata-vision.exe",
+    "mmproj": "<MODELS>\\mmproj-BF16.gguf",
+    "model": "<MODELS>\\trunk40-UD-IQ4_XS.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 6
+  },
+  "args": [
+    "--pack", "<PACKS>\\qwen4-35b-a3b-ud-iq4-xs",
+    "--native", "<MODELS>\\trunk40-UD-IQ4_XS.gguf",
+    "--native-dense-gguf", "<MODELS>\\trunk40-UD-IQ4_XS.gguf",
+    "--ple-gguf", "<MODELS>\\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "--expert-profile", "<MODELS>\\expert-profile-40x256.bin",
+    "--expert-cache", "auto",
+    "--kv", "int8",
+    "--max-context", "262144",
+    "--kv-grow",
+    "--ple-io", "mmap",
+    "--prefill", "auto",
+    "--mtp", "<MODELS>\\mtp-rt",
+    "--spec", "5",
+    "--spec-min-p", "0.65",
+    "--pool-workers", "6",
+    "--adapt-async", "1",
+    "--vram-reserve-mib", "384",
+    "--vision"
+  ],
+  "env": {
+    "STRATA_RESIDENT_HEADROOM_GIB": "3",
+    "STRATA_RESIDENT_PIN": "0"
+  }
+}
