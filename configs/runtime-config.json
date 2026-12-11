@@ -1,0 +1,27 @@
+{
+  "_comment": "运行时展开后的最小配置。可直接喂给 serve.server。",
+  "port": 8080,
+  "args": [
+    "--pack", "<PACKS>\\qwen4-35b-a3b-ud-iq4-xs",
+    "--native", "<MODELS>\\trunk40-UD-IQ4_XS.gguf",
+    "--native-dense-gguf", "<MODELS>\\trunk40-UD-IQ4_XS.gguf",
+    "--ple-gguf", "<MODELS>\\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "--expert-profile", "<MODELS>\\expert-profile-40x256.bin",
+    "--expert-cache", "auto",
+    "--kv", "int8",
+    "--max-context", "262144",
+    "--kv-grow",
+    "--ple-io", "mmap",
+    "--prefill", "auto",
+    "--mtp", "<MODELS>\\mtp-rt",
+    "--spec", "5",
+    "--spec-min-p", "0.65",
+    "--pool-workers", "6",
+    "--adapt-async", "1",
+    "--vram-reserve-mib", "384"
+  ],
+  "env": {
+    "STRATA_RESIDENT_HEADROOM_GIB": "3",
+    "STRATA_RESIDENT_PIN": "0"
+  }
+}
